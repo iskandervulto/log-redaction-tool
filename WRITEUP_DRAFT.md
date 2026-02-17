@@ -68,6 +68,8 @@ Sequential pattern scanning (one regex at a time) is O(n*p) while a combined sin
 ### Known prefix detection for unlabeled secrets
 Some API keys have recognizable prefixes even without labels — Stripe keys start with `sk_live_` or `pk_test_`, AWS keys start with `AKIA`, GitHub tokens start with `ghp_`. This allows detection without relying on adjacent keywords. A potential enhancement for more comprehensive coverage.
 
+We saw this in action firsthand: our sample log contained a fake API key with a `sk_live_` prefix. When we pushed to GitHub, its **push protection** (which uses known-prefix detection) flagged the commit and blocked the push — even though the key was completely made up. We had to rewrite the git history to remove the offending commit entirely before GitHub would accept the push. A real-world demonstration that prefix-based secret scanning works, and a reminder that even test data can trigger security controls if it looks realistic enough.
+
 ## Challenges Encountered
 - **Bearer token gap:** The initial API_KEY regex expected the value immediately after the keyword. `authorization: Bearer eyJhbG...` broke the pattern because of the intermediary word. Fixed by making the pattern tolerate an optional word between keyword and value.
 - **Double-redaction risk:** If pattern A redacts text and pattern B matches part of the replacement string, you get nested redaction tags. Solved by ordering specific patterns before broad ones — once text is replaced, subsequent patterns don't match the placeholder.
