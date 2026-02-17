@@ -1,0 +1,11 @@
+2024-03-15 08:23:01 INFO  [auth-service] User login successful for john.doe@company.com from 192.168.1.45
+2024-03-15 08:23:05 DEBUG [payment-api] Processing payment for card 4532-1234-5678-9012
+2024-03-15 08:23:07 ERROR [user-service] Failed to update profile for user SSN 123-45-6789
+2024-03-15 08:23:12 WARN  [api-gateway] Rate limit approaching for client IP 10.0.0.234
+2024-03-15 08:23:15 INFO  [notification] Sending SMS to +1 (555) 867-5309
+2024-03-15 08:23:18 DEBUG [auth-service] Token refresh for api_key: abc123def456ghi789jkl012mnop
+2024-03-15 08:23:22 INFO  [payment-api] Refund issued to jane.smith@gmail.com, card 4111111122223333
+2024-03-15 08:23:25 ERROR [user-service] Data export contains SSN 987654321 for compliance review
+2024-03-15 08:23:30 DEBUG [api-gateway] Request from 203.0.113.42 with authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+2024-03-15 08:23:35 INFO  [audit-log] No sensitive data in this line, just a normal log entry
+2024-03-15 08:23:40 WARN  [payment-api] Retry payment for support@business.org card 5500-0000-0000-0004 from 172.16.0.99
